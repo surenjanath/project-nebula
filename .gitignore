@@ -1,0 +1,21 @@
+target/
+assets/Nebula.iconset/
+# generated from your projects: never commit
+data.js
+activity.json*
+agents.json*
+*.tmp*
+graphify-out/
+NOTES.md
+.DS_Store
+history/
+releases.json
+prefs.json
+hotspots.json
+busy.txt
+watch.json
+sites.json
+commitments.json
+last_task.json
+scripts/refresh-all.sh
+dist/

@@ -1,0 +1,5 @@
+target/
+assets/Nebula.iconset/
+*.icns
+*.png
+web/vendor/

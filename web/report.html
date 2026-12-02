@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Project Nebula report</title>
+<style>
+ @page{size:A4;margin:14mm 14mm 16mm}
+ :root{--bg:#F5F5F7;--card:#FFFFFF;--line:#E6E6EC;--t1:#141416;--t2:#5C5C66;--t3:#8B8B96;--track:#ECECF1;--you:#7A5AF0;--claude:#D96E22;--other:#0B9DB5;--good:#059669;--bad:#D23B32}
+ html,body{margin:0;background:var(--bg);color:var(--t1);font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .w{max-width:880px;margin:0 auto;padding:36px 28px 60px} body.print .w{padding:0;max-width:none} body.print,html:has(body.print){background:#fff}
+ .eyebrow{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--t3)}
+ h1{font-size:34px;font-weight:700;letter-spacing:-1px;margin:6px 0 4px;line-height:1.1} h1 span{color:var(--t3)}
+ .sub{color:var(--t2);font-size:14px;margin-bottom:22px}
+ .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+ .k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px} .k b{display:block;font-size:24px;font-weight:600;letter-spacing:-.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums} .k span{font-size:11px;color:var(--t3)}
+ .dl{font-size:11px;font-weight:600;color:var(--t3)} .dl.up{color:var(--good)} .dl.dn{color:var(--bad)}
+ .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;break-inside:avoid}
+ .c h2{font-size:14px;font-weight:600;margin:0 0 2px} .c .s{font-size:11.5px;color:var(--t3);margin-bottom:12px}
+ .hl{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px} .hl div{font-size:13px;color:var(--t2);padding-left:14px;position:relative} .hl div::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--you)} .hl b{color:var(--t1);font-weight:600}
+ .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ svg{display:block;width:100%;height:auto} svg text{fill:var(--t3);font-size:10px;font-family:inherit}
+ .leg{display:flex;gap:14px;font-size:11px;color:var(--t2);margin-bottom:8px} .leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+ table{width:100%;border-collapse:collapse;font-size:12.5px} th{font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
+ td{padding:7px 8px;text-align:right;border-bottom:1px solid #F0F0F3;color:var(--t2);font-variant-numeric:tabular-nums} td:first-child{color:var(--t1)} tr:last-child td{border-bottom:0}
+ .tr{display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden;background:var(--track);min-width:120px} .tr i{display:block;height:100%}
+ .empty{color:var(--t3);font-size:12.5px;padding:10px 0}
+ .foot{color:var(--t3);font-size:11px;margin-top:18px;text-align:center}
+</style></head><body>
+<div class="w" id="w"><div class="empty">Loading…</div></div>
+<script>
+const Q=new URLSearchParams(location.search), DAYS=+(Q.get('days')||7), PIN=Q.get('project')||'';
+if(Q.get('print')) document.body.classList.add('print');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=d=>d.you+d.claude+d.other, pct=(a,b)=>b?Math.round(a/b*100):0, fmt=n=>n.toLocaleString();
+const hm=m=>m>=60?(m/60).toFixed(1).replace(/\.0$/,'')+'h':Math.round(m)+'m', hhmm=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const dd=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const WHO=['you','claude','other'], SN={you:'You',claude:'Claude Code',other:'Other agents'}, SC={you:'#7A5AF0',claude:'#D96E22',other:'#0B9DB5'};
+const delta=(c,p)=>{ if(!p) return c?'<span class="dl up">new</span>':''; const v=Math.round((c-p)/p*100); return `<span class="dl ${v>=0?'up':'dn'}">${v>=0?'↑':'↓'} ${Math.abs(v)}% vs before</span>`; };
+function bars(vals,labels,stack){ const W=800,H=170,pb=20,pl=28, max=Math.max(1,...vals.map(v=>stack?sum(v):v)), bw=(W-pl)/vals.length, g=Math.min(6,bw*.3);
+  let s=`<svg viewBox="0 0 ${W} ${H}">`; [0,.5,1].forEach(f=>{ const y=H-pb-(H-pb-8)*f; s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#EEEEF2"/><text x="${pl-6}" y="${y+3}" text-anchor="end">${Math.round(max*f)}</text>`; });
+  vals.forEach((v,j)=>{ const x=pl+j*bw+g/2, w=bw-g; let y=H-pb; (stack?WHO:[0]).forEach(k=>{ const n=stack?v[k]:v; if(!n) return; const h=(H-pb-8)*n/max; y-=h; s+=`<rect x="${x}" y="${y+1}" width="${w}" height="${Math.max(1,h-2)}" rx="2" fill="${stack?SC[k]:SC.you}"/>`; });
+    if(labels[j]) s+=`<text x="${x+w/2}" y="${H-5}" text-anchor="middle">${labels[j]}</text>`; }); return s+'</svg>'; }
+(async()=>{
+  const q=`days=${DAYS}${PIN?'&project='+encodeURIComponent(PIN):''}`;
+  const [S,R]=await Promise.all([fetch('/api/stats?'+q).then(r=>r.json()), fetch('releases.json').then(r=>r.json()).catch(()=>null)]);
+  const P=S.prev||{}, tk=k=>S.days.reduce((a,d)=>a+d[k],0), tot=tk('you')+tk('claude')+tk('other'), pt=(P.you||0)+(P.claude||0)+(P.other||0);
+  const agentM=S.agents.reduce((a,x)=>a+x.minutes,0), sess=S.sessions||[], focusM=sess.reduce((a,q)=>a+(q.end-q.start)/60,0);
+  const first=S.days[0]?.d, last=S.days[S.days.length-1]?.d, daily=DAYS===1;
+  const title=daily?`Today's recap`:`Weekly report`, range=daily?dd(last):`${dd(first)} – ${dd(last)}`;
+  const hl=[]; if(tot) hl.push(`<b>${pct(tk('claude'),tot)}%</b> of saves were made by Claude Code${pt?` (was ${pct(P.claude||0,pt)}%)`:''}.`);
+  const p0=S.projects[0]; if(p0) hl.push(`Most work went into <b>${esc(p0.name)}</b>: ${sum(p0)} saves, ${p0.actions} Claude actions.`);
+  if(S.projects.length>1) hl.push(`You touched <b>${S.projects.length} projects</b>: ${S.projects.slice(0,4).map(p=>esc(p.name)).join(', ')}${S.projects.length>4?'…':''}.`);
+  const lg=sess.reduce((a,q)=>q.end-q.start>a.end-a.start?q:a,{start:0,end:0}); if(lg.end) hl.push(`Longest session: <b>${hm((lg.end-lg.start)/60)}</b>, ${hhmm(lg.start)} – ${hhmm(lg.end)}${daily?'':' on '+new Date(lg.start*1000).toLocaleDateString(undefined,{weekday:'long'})}.`);
+  let bh=0; S.hours.forEach((v,h)=>{ if(v>S.hours[bh]) bh=h; }); if(S.hours[bh]) hl.push(`Busiest hour: <b>${bh}:00–${bh+1}:00</b> (${S.hours[bh]} saves).`);
+  const f0=S.files[0]; if(f0) hl.push(`Most edited file: <b>${esc(f0.path.split('/').pop())}</b> in ${esc(f0.project)}, ${f0.n} saves.`);
+  const k=(v,l,d)=>`<div class="k"><span>${l}</span><b>${v}</b>${d||''}</div>`;
+  const pmax=Math.max(1,...S.projects.map(sum));
+  let h=`<div class="eyebrow">Project Nebula${PIN?' · '+esc(PIN):''}</div><h1>${title} <span>${range}</span></h1><div class="sub">${tot?`${fmt(tot)} saves and ${fmt(tk('actions'))} Claude Code actions${daily?' today':' this week'}.`:'A quiet '+(daily?'day':'week')+': nothing was saved.'}</div>
+   <div class="kpis">${k(fmt(tot),'Saves',daily?'':delta(tot,pt))}${k(fmt(tk('actions')),'Claude actions',daily?'':delta(tk('actions'),P.actions||0))}${k(hm(agentM),'Agent time',daily?'':delta(agentM,P.agentMin||0))}${k(hm(focusM),'Focus time',`<span>${sess.length} session${sess.length===1?'':'s'}</span>`)}${k(S.projects.length,'Projects')}</div>`;
+  if(hl.length) h+=`<div class="c"><h2>Highlights</h2><div class="s">Written from your activity</div><div class="hl">${hl.map(x=>`<div>${x}</div>`).join('')}</div></div>`;
+  const legend=`<div class="leg">${WHO.map(k=>`<span><i style="background:${SC[k]}"></i>${SN[k]}</span>`).join('')}</div>`;
+  h+=daily?`<div class="c"><h2>When the work happened</h2><div class="s">Saves by hour</div>${bars(S.hours,S.hours.map((_,i)=>i%3?'':i+'h'),false)}</div>`
+          :`<div class="c"><h2>Saves per day</h2><div class="s">By who</div>${legend}${bars(S.days,S.days.map(d=>new Date(d.d+'T12:00').toLocaleDateString(undefined,{weekday:'short'})),true)}</div>`;
+  h+=`<div class="c"><h2>Projects</h2><div class="s">What changed where</div>${S.projects.length?`<table><tr><th>Project</th><th style="text-align:left">Saves by who</th><th>Saves</th><th>Claude actions</th><th>Agent time</th></tr>${S.projects.map(p=>`<tr><td>${esc(p.name)}</td><td><div class="tr" style="width:${Math.max(8,sum(p)/pmax*100)}%">${WHO.filter(k=>p[k]).map(k=>`<i style="flex:${p[k]};background:${SC[k]}"></i>`).join('')}</div></td><td>${sum(p)}</td><td>${p.actions}</td><td>${hm(p.agentMin)}</td></tr>`).join('')}</table>`:'<div class="empty">Nothing yet.</div>'}</div>`;
+  h+=`<div class="g2"><div class="c"><h2>Most edited files</h2><div class="s">Top 8</div>${S.files.length?`<table>${S.files.slice(0,8).map(f=>`<tr><td>${esc(f.path.split('/').slice(-2).join('/'))}<br><span style="color:var(--t3);font-size:11px">${esc(f.project)}</span></td><td>${f.n}</td></tr>`).join('')}</table>`:'<div class="empty">Nothing yet.</div>'}</div>`;
+  h+=`<div class="c"><h2>Work sessions</h2><div class="s">Runs of activity with gaps under 25 min</div>${sess.length?`<table>${sess.slice(-8).reverse().map(q=>`<tr><td>${daily?'':new Date(q.start*1000).toLocaleDateString(undefined,{weekday:'short'})+' · '}${hhmm(q.start)} – ${hhmm(q.end)}</td><td>${hm((q.end-q.start)/60)}</td></tr>`).join('')}</table>`:'<div class="empty">No sessions.</div>'}</div></div>`;
+  if(R&&R.apps&&R.apps.length) h+=`<div class="c"><h2>Releases</h2><div class="s">Google Play</div><table>${R.apps.map(x=>{ const left=Math.ceil((new Date(x.end+'T12:00')-Date.now())/864e5); return `<tr><td>${esc(x.app)}<br><span style="color:var(--t3);font-size:11px">${esc(x.note||'')}</span></td><td>${esc(x.stage)}</td><td>${esc(x.endLabel)} ${new Date(x.end+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}</td><td>${left>0?left+' days left':'due'}</td></tr>`; }).join('')}</table></div>`;
+  h+=`<div class="foot">Made on your Mac by Project Nebula · ${new Date().toLocaleString()}</div>`;
+  document.getElementById('w').innerHTML=h;
+})();
+</script></body></html>

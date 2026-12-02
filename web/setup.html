@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Nebula · Setup</title>
+<style>
+ :root{--bg:#050507;--card:#111116;--muted:#17171D;--line:#24242C;--pill:#1C1C23;--t1:#F5F5F7;--t2:#B4B4C0;--t3:#7B7B88;--acc:#22D3EE;--ok:#34D399;--warn:#F9BF2D;--bad:#FF6B63;--you:#9171F8}
+ *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--t1);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+ body{background:radial-gradient(1200px 600px at 70% -10%,#1b1640 0,transparent 60%),radial-gradient(900px 500px at 0% 110%,#0b2a33 0,transparent 60%),var(--bg);min-height:100vh}
+ .wrap{max-width:760px;margin:0 auto;padding:44px 22px 60px}
+ .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;font-size:15px} .brand i{font-style:normal;color:var(--acc);font-size:18px}
+ h1{font-size:30px;line-height:1.15;margin:18px 0 6px;letter-spacing:-.5px} .lead{color:var(--t2);font-size:14px;margin:0 0 26px;max-width:600px}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+ .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px} .n{width:22px;height:22px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--t2);flex:none}
+ .n.done{background:var(--ok);color:#06210f} .hd b{font-size:14px} .hd span{color:var(--t3);margin-left:auto;font-size:12px}
+ .s{color:var(--t2)} .s3{color:var(--t3);font-size:12px}
+ .tool{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--muted)} .tool:first-of-type{border-top:0}
+ .dot{width:8px;height:8px;border-radius:50%;flex:none} .dot.ok{background:var(--ok)} .dot.no{background:var(--bad)} .dot.opt{background:var(--warn)}
+ code,.cmd{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .cmd{display:flex;align-items:center;gap:8px;background:#0A0A0E;border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin:6px 0 2px;color:#D8D8E0;overflow:auto;white-space:nowrap}
+ .cmd button{margin-left:auto}
+ button,.btn{font:600 12.5px/1 inherit;font-family:inherit;border:0;border-radius:10px;padding:9px 13px;cursor:pointer;background:var(--pill);color:var(--t1)} button:hover{background:#26262F}
+ .pri{background:var(--t1);color:#0B0B0F} .pri:hover{background:#fff} .pri:disabled{opacity:.35;cursor:default}
+ .sm{padding:5px 9px;font-size:11.5px;border-radius:8px}
+ .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+ input{flex:1;min-width:220px;background:#0A0A0E;border:1px solid var(--line);color:var(--t1);border-radius:10px;padding:9px 11px;font:12.5px ui-monospace,Menlo,Consolas,monospace;outline:none} input:focus{border-color:#3a3a46}
+ .fold{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--muted)} .fold:first-child{border-top:0} .fold code{color:#E4E4EA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .fold .x{margin-left:auto;color:var(--t3);cursor:pointer;padding:0 4px} .fold .x:hover{color:var(--bad)}
+ .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:130px;overflow:auto} .chip{background:var(--pill);border-radius:20px;padding:3px 9px;font-size:11.5px;color:var(--t2)}
+ .bar{height:6px;border-radius:4px;background:var(--muted);overflow:hidden;margin:10px 0 6px} .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--you),var(--acc));border-radius:4px;transition:width .4s}
+ .log{font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--t3);max-height:140px;overflow:auto;margin-top:6px;white-space:pre-wrap}
+ .note{border-left:2px solid var(--warn);padding:2px 0 2px 10px;color:var(--t2);margin-top:8px}
+ .ok{color:var(--ok)} .bad{color:var(--bad)} a{color:var(--acc);text-decoration:none}
+ .foot{color:var(--t3);font-size:12px;margin-top:22px;text-align:center}
+</style></head><body><div class="wrap">
+ <div class="brand"><i>✦</i> Project Nebula</div>
+ <h1>Map every project you've built<br>into one living nebula.</h1>
+ <p class="lead">Pick the folders that hold your code. Nebula reads each project with Graphify, then watches them so every save, build and agent edit lights up live. Everything stays on this computer.</p>
+
+ <div class="card" id="c1"><div class="hd"><div class="n" id="n1">1</div><b>Tools</b><span id="osl"></span></div><div id="tools" class="s">Checking…</div></div>
+ <div class="card" id="c2"><div class="hd"><div class="n" id="n2">2</div><b>Your project folders</b><span id="pc"></span></div>
+  <div class="s3">Add a single project, or a folder that holds many (Nebula looks two levels down for anything with git, package.json, Cargo.toml, pyproject, Gradle, go.mod…).</div>
+  <div id="folders" style="margin-top:8px"></div>
+  <div class="row"><button class="pri" id="pick">Add folder…</button><input id="typed" placeholder="or paste a path, e.g. ~/code"><button id="addt">Add</button></div>
+  <div class="chips" id="chips"></div></div>
+ <div class="card" id="c3"><div class="hd"><div class="n" id="n3">3</div><b>Build your nebula</b><span id="bstep"></span></div>
+  <div class="s3">Takes a few seconds per project the first time. You can re-run it any time from the menu bar (Re-scan).</div>
+  <div class="bar"><i id="bar"></i></div><div class="row" style="margin-top:4px"><button class="pri" id="build" disabled>Build</button><a class="btn pri" id="open" href="index.html" style="display:none">Open my nebula ✦</a></div>
+  <div class="log" id="log"></div></div>
+ <div class="card" id="c4"><div class="hd"><div class="n" id="n4">4</div><b>Claude Code (optional)</b><span id="hk"></span></div>
+  <div class="s3">Nebula already sees file saves from any editor and spots running agents (Claude Code, Codex, Gemini CLI, Aider, Cursor…). With this hook it also sees what Claude reads, runs and edits, for replays, task summaries and usage stats. It adds one line per event to <code>~/.claude/settings.json</code> (a backup is kept).</div>
+  <div class="row"><button id="hook">Add the hook</button></div></div>
+ <div class="foot">Shortcut to the panel: <b id="kb">⌥⌘N</b> · Open this page again from the menu bar › Choose Project Folders…</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={}; const win=()=>S.os==='windows';
+const CMD={uv:{mac:'curl -LsSf https://astral.sh/uv/install.sh | sh',windows:'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"'},
+  graphify:{mac:'uv tool install graphifyy',windows:'uv tool install graphifyy'},git:{mac:'xcode-select --install',windows:'winget install --id Git.Git -e'}};
+const copyBtn=t=>`<div class="cmd"><span>${esc(t)}</span><button class="sm" data-copy="${esc(t)}">Copy</button></div>`;
+function tools(){ const rows=[['uv','uv','runs the layout step (Python, installed for you on first use)'],['graphify','Graphify','reads your code into a graph'],['git','git','dates and change summaries (optional)']];
+  const missing=rows.filter(([k])=>!S[k]);
+  $('tools').innerHTML=rows.map(([k,l,d])=>`<div class="tool"><span class="dot ${S[k]?'ok':k==='git'?'opt':'no'}"></span><b style="min-width:70px">${l}</b><span class="s3">${S[k]?'found':d}</span></div>${S[k]?'':copyBtn(CMD[k][win()?'windows':'mac'])}`).join('')
+   +(missing.some(([k])=>k!=='git')?`<div class="note">Run the command${missing.length>1?'s':''} above in ${win()?'PowerShell':'Terminal'}, then <a href="#" id="recheck">check again</a>.</div>`:'');
+  $('n1').classList.toggle('done',S.uv&&S.graphify); const rc=$('recheck'); if(rc) rc.onclick=e=>{e.preventDefault(); load();}; }
+function folders(){ const f=S.folders||[];
+  $('folders').innerHTML=f.length?f.map((p,i)=>`<div class="fold"><span>📁</span><code title="${esc(p)}">${esc(p)}</code><span class="x" data-i="${i}" title="Remove">✕</span></div>`).join(''):'<div class="s3" style="padding:6px 0">No folders yet.</div>';
+  $('folders').querySelectorAll('.x').forEach(x=>x.onclick=()=>post('folders',{folders:f.filter((_,i)=>i!=+x.dataset.i)}));
+  const P=S.projects||[]; $('pc').textContent=P.length?`${P.length} project${P.length>1?'s':''} found`:'';
+  $('chips').innerHTML=P.slice(0,300).map(([p,t])=>`<span class="chip" title="${esc(p)}">${esc(t)}</span>`).join('');
+  $('n2').classList.toggle('done',P.length>0); $('build').disabled=!(P.length&&S.uv&&S.graphify); }
+function build(b){ if(!b) { $('open').style.display=S.hasNebula?'':'none'; $('n3').classList.toggle('done',!!S.hasNebula); return; }
+  const pct=b.total?Math.round((b.done||0)/b.total*100):0; $('bar').style.width=(b.running?Math.max(4,pct*.92):b.ok?100:pct)+'%';
+  $('bstep').innerHTML=b.running?esc(b.step)+` · ${b.done||0}/${b.total}`:b.ok?'<span class="ok">Done</span>':b.ok===false?`<span class="bad">${esc(b.step)}</span>`:'';
+  $('log').textContent=(b.log||[]).join('\n'); $('log').scrollTop=1e9; $('build').disabled=b.running||!(S.projects||[]).length; $('build').textContent=b.running?'Building…':S.hasNebula||b.ok?'Rebuild':'Build';
+  $('open').style.display=(b.ok||S.hasNebula)&&!b.running?'':'none'; $('n3').classList.toggle('done',!!(b.ok||S.hasNebula)); }
+function hook(){ $('hook').textContent=S.hook?'Hook installed ✓':'Add the hook'; $('hook').disabled=!!S.hook; $('n4').classList.toggle('done',!!S.hook);
+  $('hk').textContent=S.claude?'':'Claude Code not found on this computer'; }
+async function load(){ S=await fetch('/api/setup').then(r=>r.json()); $('osl').textContent=win()?'Windows':S.os==='macos'?'macOS':S.os; $('kb').textContent=win()?'Ctrl+Alt+N':'⌥⌘N';
+  tools(); folders(); build(S.build); hook(); if(S.build&&S.build.running) poll(); }
+async function post(k,body){ const r=await fetch('/api/setup/'+k,{method:'POST',body:JSON.stringify(body||{})}).then(r=>r.json()); Object.assign(S,r); folders(); return r; }
+async function poll(){ const b=await fetch('/api/setup/status').then(r=>r.json()); build(b); if(b.running) setTimeout(poll,900); else if(b.ok){ S.hasNebula=true; build(b); } }
+$('pick').onclick=async()=>{ $('pick').textContent='Choose in the window…'; await post('pick'); $('pick').textContent='Add folder…'; };
+$('addt').onclick=()=>{ let v=$('typed').value.trim(); if(!v) return; const n=(S.folders||[]).length; post('folders',{folders:[...(S.folders||[]),v]}).then(r=>{ if(r.folders.length>n) $('typed').value=''; else { $('typed').style.borderColor='#FF6B63'; setTimeout(()=>$('typed').style.borderColor='',1500); } }); };
+$('typed').onkeydown=e=>{ if(e.key==='Enter') $('addt').click(); };
+$('build').onclick=async()=>{ await fetch('/api/setup/build',{method:'POST'}); setTimeout(poll,300); };
+$('hook').onclick=async()=>{ const r=await fetch('/api/setup/hook',{method:'POST'}).then(r=>r.json()); if(r.ok){ S.hook=true; hook(); } else $('hk').innerHTML=`<span class="bad">${esc(r.error)}</span>`; };
+document.addEventListener('click',e=>{ const c=e.target.closest('[data-copy]'); if(c){ navigator.clipboard.writeText(c.dataset.copy); c.textContent='Copied'; setTimeout(()=>c.textContent='Copy',1200); } });
+load();
+</script></body></html>

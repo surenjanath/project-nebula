@@ -1,0 +1,34 @@
+[package]
+name = "project-nebula"
+version = "1.5.0"
+license = "MIT"
+description = "Every project you have built as one living 3D nebula that lights up while you and your AI agents work."
+edition = "2021"
+
+[[bin]]
+name = "ProjectNebula"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.37.2"
+tray-icon = "0.26.1"
+tiny_http = "0.12"
+notify = "8"
+serde_json = "1"
+base64 = "0.22"
+wry = { version = "0.55", features = ["transparent"] }
+global-hotkey = "0.8"
+include_dir = "0.7"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+tauri-winrt-notification = "0.7"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

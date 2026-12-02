@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Project Nebula</title>
+<style>
+ :root{--bg:#FFFFFF;--line:#ECECEF;--row:#F5F5F7;--t1:#141416;--t2:#5C5C66;--t3:#8B8B96;--track:#EBEBEF;--you:#7A5AF0;--claude:#D96E22;--other:#0B9DB5;--hot:#E07B30;--kbd:#F1F1F4}
+ @media (prefers-color-scheme:dark){:root{--bg:#1B1B20;--line:#2A2A31;--row:#232329;--t1:#F5F5F7;--t2:#B4B4C0;--t3:#7B7B88;--track:#2C2C33;--you:#9171F8;--claude:#E07B30;--other:#0FAFC8;--kbd:#2A2A31}}
+ html,body{margin:0;background:transparent;max-height:100vh;font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--t1);-webkit-user-select:none;user-select:none;cursor:default;overflow:hidden}
+ .p{margin:0;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px;display:flex;flex-direction:column;opacity:0;transform:translateY(-4px) scale(.985);transition:opacity .16s,transform .2s cubic-bezier(.2,.8,.2,1)}
+ .p.on{opacity:1;transform:none}
+ .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+ .hd svg{width:18px;height:18px} .hd b{font-weight:600;font-size:13px} .pill{margin-left:auto;font-size:11px;color:var(--t2);background:var(--row);border-radius:20px;padding:2px 9px 2px 8px;display:flex;align-items:center;gap:6px}
+ .pill i{width:6px;height:6px;border-radius:50%;background:var(--t3)} .pill.hot i{background:var(--hot);box-shadow:0 0 0 3px rgba(224,123,48,.18);animation:pl 1.2s infinite} @keyframes pl{50%{opacity:.4}}
+ .lab{font-size:11px;color:var(--t3)}
+ .big{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px} .big b{font-size:28px;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums} .big span{font-size:12px;color:var(--t3)}
+ .bar{display:flex;gap:2px;height:6px;border-radius:3px;background:var(--track);overflow:hidden} .bar i{display:block;height:100%}
+ .leg{display:flex;gap:12px;margin:7px 0 2px;font-size:11px;color:var(--t2)} .leg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+ .rows{margin:10px -6px 0} .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 6px;border-radius:8px;font-size:12.5px}
+ .r span:first-child{color:var(--t1)} .r span:last-child{color:var(--t2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%;font-variant-numeric:tabular-nums} .r b{color:var(--t1);font-weight:600}
+ .r.go{cursor:pointer} .r.go:hover{background:var(--row)}
+ .sep{height:1px;background:var(--line);margin:6px 0}
+ .hr{display:flex;gap:1px;align-items:flex-end;height:26px;margin:6px 0 2px} .hr i{flex:1;border-radius:1px;min-height:2px;background:var(--track)}
+ .ev{display:flex;gap:8px;align-items:center;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:12px;cursor:pointer} .ev:hover{background:var(--row)}
+ .ev i{width:6px;height:6px;border-radius:50%;flex:none} .ev span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t2)} .ev span b{color:var(--t1);font-weight:500} .ev em{font-style:normal;color:var(--t3);font-size:11px}
+ .q{color:var(--t3);font-size:12px;padding:4px 0}
+ .ft{margin-top:2px}
+ .ck{display:flex;align-items:center;gap:9px;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:12.5px;cursor:pointer} .ck:hover{background:var(--row)}
+ .ck i{width:15px;height:15px;border-radius:5px;border:1.5px solid var(--t3);flex:none;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff} .ck.on i{background:var(--good,#10B981);border-color:transparent} .ck.on span{color:var(--t3);text-decoration:line-through}
+ .ck small{margin-left:auto;color:var(--t3);font-size:10.5px}
+ .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:0} .up{background:#10B981} .down{background:#EF4444}
+ .job{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:5px 0} .job .sp{width:11px;height:11px;border:2px solid var(--other);border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite;flex:none} @keyframes rot{to{transform:rotate(360deg)}}
+ .job span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .job em{font-style:normal;color:var(--t3);font-size:11px}
+ .add{color:#10B981} .del{color:#EF4444}
+ .pin{position:relative;font-size:11px;color:var(--t2);background:var(--row);border-radius:6px;padding:2px 7px;cursor:pointer;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pin:hover{color:var(--t1)}
+ .pin select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+ .rl{padding:6px 0} .rl .t{display:flex;justify-content:space-between;font-size:12.5px} .rl .t b{font-weight:600} .rl .t span{color:var(--t3);font-size:11.5px}
+ .rl .bar{margin:6px 0 4px;height:4px} .rl .s{font-size:11px;color:var(--t3)} .kb{display:inline-flex;gap:2px} .kb kbd{font:11px -apple-system,system-ui;background:var(--kbd);border-radius:4px;padding:1px 5px;color:var(--t2)}
+ .mini{display:flex;gap:4px;margin-top:2px} .mini button{flex:1;background:none;border:0;color:var(--t3);font:11.5px -apple-system,system-ui;padding:6px 0;border-radius:7px;cursor:pointer} .mini button:hover{background:var(--row);color:var(--t1)}
+</style></head><body>
+<div class="p" id="p">
+ <div class="hd"><svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z" fill="url(#g)"/></svg><b>Project Nebula</b><div class="pill" id="st"><i></i><span>Idle</span></div></div>
+ <div class="lab" style="display:flex;justify-content:space-between;align-items:center"><span>Today</span><label class="pin" title="Follow one project"><span id="pinl">All projects</span> ▾<select id="pin"></select></label></div>
+ <div class="big"><b id="n">–</b><span>saves</span></div>
+ <div class="bar" id="bar"></div>
+ <div class="leg"><span><i style="background:var(--you)"></i>You <b id="ny">0</b></span><span><i style="background:var(--claude)"></i>Claude <b id="nc">0</b></span><span><i style="background:var(--other)"></i>Other <b id="no">0</b></span></div>
+ <div class="rows" id="rows"></div>
+ <div class="sep"></div>
+ <div class="lab" style="display:flex;justify-content:space-between"><span>Last hour</span><span id="hrn"></span></div>
+ <div class="hr" id="hr"></div>
+ <div class="sep"></div>
+ <div id="evs"></div>
+ <div id="xtra"></div>
+ <div id="rel"></div>
+ <div class="ft">
+  <div class="sep"></div>
+  <div class="r go" data-m="open"><span>Open Nebula</span><span class="kb" id="kbd"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>N</kbd></span></div>
+  <div class="r go" data-m="recap"><span>Today's recap</span><span>›</span></div>
+  <div class="r go" data-m="insights"><span>Insights</span><span>›</span></div>
+  <div class="r go" data-m="report"><span>Weekly report (PDF)</span><span>Mondays 09:00 ›</span></div>
+  <div class="mini"><button data-m="relayout">Rebuild layout</button><button data-m="rescan">Re-scan</button><button data-m="quit">Quit</button></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), post=m=>window.ipc&&window.ipc.postMessage(m);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hm=m=>m>=60?(m/60).toFixed(1).replace(/\.0$/,'')+'h':Math.round(m)+'m', ago=t=>{ const s=Date.now()/1000-t; return s<60?'now':s<3600?(s/60|0)+'m':(s/3600|0)+'h'; };
+const base=p=>(p||'').split('/').pop();
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>post(b.dataset.m));
+let timer=null, roots=[];
+async function tick(){
+  const pin=(await fetch('prefs.json?'+Date.now()).then(r=>r.json()).catch(()=>({}))).pin||''; $('pinl').textContent=pin||'All projects'; if($('pin').value!==pin) $('pin').value=pin;
+  const [S,g,a,busy,R]=await Promise.all([fetch('/api/stats?days=1'+(pin?'&project='+encodeURIComponent(pin):'')).then(r=>r.json()).catch(()=>null), fetch('agents.json?'+Date.now()).then(r=>r.json()).catch(()=>({})), fetch('activity.json?'+Date.now()).then(r=>r.json()).catch(()=>[]), fetch('busy.txt?'+Date.now()).then(r=>r.ok?r.text():'').catch(()=>''), fetch('releases.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]);
+  relRender(R); xtraRender(g, S);
+  if(!S) return;
+  const d=S.days.find(x=>x.d===S.today)||{you:0,claude:0,other:0,actions:0}, t=d.you+d.claude+d.other, now=Date.now()/1000;
+  $('n').textContent=t.toLocaleString(); $('ny').textContent=d.you; $('nc').textContent=d.claude; $('no').textContent=d.other;
+  $('bar').innerHTML=t?[['you',d.you],['claude',d.claude],['other',d.other]].filter(x=>x[1]).map(([k,v])=>`<i style="flex:${v};background:var(--${k})"></i>`).join(''):'';
+  const hot=a.some(e=>now-e.t<15&&e.ev!=='Stop'), ags=(g.agents||[]);
+  $('st').className='pill'+(hot?' hot':''); $('st').lastChild.textContent=busy.trim()?'Busy':hot?'Working':ags.length?ags.length+' agent'+(ags.length>1?'s':'')+' open':'Idle';
+  const working=[...new Set(ags.map(x=>`${x.agent} · ${base(x.cwd)}`))];
+  const agentM=(S.agents||[]).reduce((s,x)=>s+x.minutes,0), focusM=(S.sessions||[]).reduce((s,q)=>s+(q.end-q.start)/60,0), top=(S.projects||[])[0];
+  const row=(l,v,go)=>`<div class="r${go?' go':''}"${go?` data-m="${go}"`:''}><span>${l}</span><span>${v}</span></div>`;
+  $('rows').innerHTML=(busy.trim()?row('Status',`<b>${esc(busy.trim())}</b>`):'')+row('Working now',working.length?`<b>${esc(working[0])}</b>${working.length>1?` +${working.length-1}`:''}`:'Nothing running')
+    +row('Claude actions',`<b>${d.actions}</b>`)+row('Agent time',hm(agentM))+row('Focus time',focusM?hm(focusM)+` · ${(S.sessions||[]).length} session${(S.sessions||[]).length===1?'':'s'}`:'–')
+    +row('Top project',top?`<b>${esc(top.name)}</b> · ${top.you+top.claude+top.other} saves`:'–','open');
+  $('rows').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>post(b.dataset.m));
+  const mins=S.minutes||[], mx=Math.max(1,...mins.map(m=>m[0]+m[1]+m[2]+m[3]/3)), ev=mins.reduce((s,m)=>s+m[0]+m[1]+m[2]+m[3],0);
+  $('hr').innerHTML=mins.map(m=>{ const v=m[0]+m[1]+m[2]+m[3]/3, k=m[1]+m[3]/3>=m[0]&&m[1]+m[3]/3>=m[2]?'claude':m[0]>=m[2]?'you':'other'; return `<i style="height:${v?Math.max(12,v/mx*100):8}%;${v?`background:var(--${k})`:''}"></i>`; }).join('');
+  $('hrn').textContent=ev?ev+' events':'quiet';
+  const seenP=new Set(), evs=a.slice().reverse().filter(e=>e.ev!=='UserPromptSubmit'&&(e.path||e.ev==='Stop')&&!(e.path&&seenP.has(e.path))&&(seenP.add(e.path),true)).slice(0,3);
+  $('evs').innerHTML=evs.length?evs.map(e=>{ const c=e.src==='fs'?'you':'claude', w=e.src==='fs'?'Saved':e.ev==='Stop'?'Claude finished':`Claude ${(e.tool||'').toLowerCase()}`;
+    return `<div class="ev" data-m="open"><i style="background:var(--${c})"></i><span><b>${esc(w)}</b> ${esc(base(e.path||e.cwd))}</span><em>${ago(e.t)}</em></div>`; }).join(''):'<div class="q">No activity yet today.</div>';
+  $('evs').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>post(b.dataset.m));
+  const h=Math.ceil($('p').getBoundingClientRect().height); if(h!==window._h){ window._h=h; post('h:'+h); }
+}
+let listOpen=false;
+async function xtraRender(g,S){
+  const [C,P,W,T]=await Promise.all(['commitments.json','prefs.json','sites.json','last_task.json'].map(f=>fetch(f+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)));
+  const now=Date.now()/1000, today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10), base=p=>(p||'').split('/').pop(), dur=s=>s<60?Math.round(s)+'s':s<3600?Math.floor(s/60)+'m '+String(Math.round(s%60)).padStart(2,'0')+'s':(s/3600).toFixed(1)+'h';
+  let h='';
+  const jobs=(g&&g.jobs)||[]; if(jobs.length) h+='<div class="sep"></div><div class="lab">Running</div>'+jobs.slice(0,4).map(j=>`<div class="job"><div class="sp"></div><span><b>${esc(j.label)}</b> · ${esc(base(j.cwd))}</span><em>${dur(now-j.since)}</em></div>`).join('');
+  if(T&&now-T.t<6*3600&&T.files&&T.files.length) h+=`<div class="sep"></div><div class="r go" data-m="task"><span>Claude changed</span><span><b>${T.files.length} file${T.files.length>1?'s':''}</b> · <span class="add">+${T.add}</span> <span class="del">−${T.del}</span> · ${esc(T.project)}</span></div>`;
+  const items=((C&&C.items)||[]).filter(i=>!i.until||i.until>=today), done=new Set(((P&&P.done)||{})[today]||[]);
+  if(items.length){ const n=items.filter(i=>done.has(i.id)).length;
+    h+=`<div class="sep"></div><div class="r go" id="lt"><span>Today's list</span><span><b>${n} of ${items.length}</b> done ${listOpen?'▴':'▾'}</span></div>`;
+    if(listOpen) h+=items.map(i=>`<div class="ck${done.has(i.id)?' on':''}" data-id="${esc(i.id)}"><i>${done.has(i.id)?'✓':''}</i><span>${esc(i.title)}</span><small>${esc((i.group||'').replace(/ \(.*\)/,''))}</small></div>`).join(''); }
+  const sites=W?Object.entries(W):[]; if(sites.length){ const down=sites.filter(([,v])=>!v.up);
+    h+=`<div class="r go" data-m="sites"><span>Sites</span><span>${down.length?down.map(([k])=>`<span class="dot down"></span><b>${esc(k)} down</b>`).join(' '):`<span class="dot up"></span>${sites.length} up · ${Math.round(sites.reduce((a,[,v])=>a+v.ms,0)/sites.length)} ms`}</span></div>`; }
+  $('xtra').innerHTML=h;
+  $('xtra').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>post(b.dataset.m));
+  const lt=$('lt'); if(lt) lt.onclick=()=>{ listOpen=!listOpen; xtraRender(g,S); };
+  $('xtra').querySelectorAll('.ck').forEach(c=>c.onclick=()=>{ post('done:'+c.dataset.id); c.classList.toggle('on'); setTimeout(()=>xtraRender(g,S),200); });
+  const hgt=Math.ceil($('p').getBoundingClientRect().height); if(hgt!==window._h){ window._h=hgt; post('h:'+hgt); }
+}
+function relRender(R){ if(!R||!R.apps||!R.apps.length){ $('rel').innerHTML=''; return; } const day=s=>new Date(s+'T12:00').getTime()/864e5, today=Date.now()/864e5;
+  $('rel').innerHTML='<div class="sep"></div><div class="lab" style="margin-bottom:2px">Releases</div>'+R.apps.map(x=>{ const tot=Math.max(1,day(x.end)-day(x.start)), done=Math.min(tot,Math.max(0,today-day(x.start))), left=Math.ceil(day(x.end)-today);
+    return `<div class="rl"><div class="t"><b>${esc(x.app)}</b><span>${left>0?left+' day'+(left===1?'':'s')+' left':'due now'}</span></div><div class="bar"><i style="flex:${done};background:${x.state==='wait'?'var(--claude)':'var(--you)'}"></i><i style="flex:${tot-done};background:transparent"></i></div><div class="s">${esc(x.stage)} · ${esc(x.endLabel)} ${new Date(x.end+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}</div></div>`; }).join(''); }
+fetch('/api/projects').then(r=>r.json()).then(v=>{ $('pin').innerHTML='<option value="">All projects</option>'+v.map(n=>`<option>${esc(n)}</option>`).join(''); });
+$('pin').onchange=e=>{ post('pin:'+e.target.value); $('pinl').textContent=e.target.value||'All projects'; setTimeout(tick,150); };
+window.nebulaShow=()=>{ tick(); clearInterval(timer); timer=setInterval(tick,2000); requestAnimationFrame(()=>$('p').classList.add('on')); };
+window.nebulaHide=()=>{ clearInterval(timer); $('p').classList.remove('on'); };
+addEventListener('keydown',e=>{ if(e.key==='Escape') post('hide'); });
+tick(); if(!window.ipc) nebulaShow();
+if(!/Mac/i.test(navigator.platform)) document.getElementById('kbd').innerHTML='<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd>';
+</script></body></html>
