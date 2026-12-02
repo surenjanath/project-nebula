@@ -144,9 +144,12 @@
 <div id="help">drag orbit · scroll zoom · click a name/star · Esc back<br>/ search · I insights · T tour · M sound · H hide UI · S screenshot</div>
 <div id="card"><div class="t" id="ct"></div><div class="d" id="cd"></div></div>
 <div id="tip"></div><div id="flash"></div><datalist id="names"></datalist>
+<script>// watchdog: if a module file stalls on the local server, reload once
+setTimeout(()=>{ if(!window.__nebulaUp&&!sessionStorage.nebulaRetry){ sessionStorage.nebulaRetry=1; location.reload(); } },15000);</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="data.js"></script>
 <script type="module">
+window.__nebulaUp=true; sessionStorage.removeItem('nebulaRetry');
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
