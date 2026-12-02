@@ -6,7 +6,7 @@ Project Nebula is a small menu bar / system tray app for **macOS and Windows**. 
 
 ![Project Nebula](docs/img/hero.jpg)
 
-**[Website & demo video](https://surenjanath.github.io/project-nebula/)** · **[Download](https://github.com/surenjanath/project-nebula/releases/latest)**
+**[Website & demo video](https://nebula.insightfusiontech.com/)** · **[Download](https://github.com/surenjanath/project-nebula/releases/latest)**
 
 ## What it does
 
