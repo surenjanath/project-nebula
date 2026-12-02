@@ -1,170 +1,182 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Nebula · every project you've built, as one living 3D nebula</title>
-<meta name="description" content="A free menu bar / tray app for macOS and Windows that maps all your code projects into one 3D nebula and lights up live while you and your AI coding agents work.">
-<meta property="og:title" content="Project Nebula">
-<meta property="og:description" content="Every project you've built, as one living 3D nebula that lights up while you and your AI agents work. Free and open source for macOS and Windows.">
-<meta property="og:image" content="https://nebula.insightfusiontech.com/img/hero.jpg">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Nebula: every project you've built, as one living map</title>
+<meta name="description" content="A free, open-source menu bar app for macOS and Windows that maps all your code projects into one 3D nebula and lights up live while you and your AI coding agents work. Everything stays on your computer.">
+<meta name="theme-color" content="#f7f7fb">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Nebula: your whole body of work, live">
+<meta property="og:description" content="Every project you've built as one 3D map that lights up while you and your AI agents work. Free and open source for macOS and Windows.">
+<meta property="og:image" content="https://nebula.insightfusiontech.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 19 13 31 16 19 19 16 31 13 19 1 16 13 13Z' fill='%2322D3EE'/%3E%3C/svg%3E">
-<style>
- :root{--bg:#050507;--card:#111116;--muted:#17171D;--line:#24242C;--pill:#1C1C23;--t1:#F5F5F7;--t2:#B4B4C0;--t3:#7B7B88;--acc:#22D3EE;--you:#9171F8;--claude:#E07B30}
- *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--t1);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
- a{color:inherit;text-decoration:none}
- .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 75% -5%,#231b52 0,transparent 60%),radial-gradient(800px 500px at 0% 40%,#0b2a33 0,transparent 55%);z-index:-1}
- nav{max-width:1120px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:22px}
- .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px} .brand svg{width:18px;height:18px}
- nav .sp{flex:1} nav a.l{color:var(--t2);font-size:14px} nav a.l:hover{color:var(--t1)}
- .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;border-radius:12px;padding:12px 18px;background:var(--pill);border:1px solid var(--line);transition:.15s} .btn:hover{background:#26262F}
- .btn.pri{background:var(--t1);color:#0B0B0F;border-color:var(--t1)} .btn.pri:hover{background:#fff}
- .btn small{font-weight:400;opacity:.65;font-size:12.5px}
- header{max-width:1120px;margin:0 auto;padding:46px 24px 24px;text-align:center}
- .tag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;color:var(--t2);background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px 12px 5px 8px}
- .tag i{width:7px;height:7px;border-radius:50%;background:var(--claude);box-shadow:0 0 10px var(--claude);animation:p 1.6s infinite} @keyframes p{50%{opacity:.35}}
- h1{font-size:clamp(34px,5.4vw,62px);line-height:1.05;letter-spacing:-1.6px;margin:20px auto 14px;max-width:900px}
- h1 em{font-style:normal;background:linear-gradient(90deg,#C6B8FF,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
- .lead{color:var(--t2);font-size:clamp(15px,1.6vw,18px);max-width:680px;margin:0 auto 26px}
- .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap} .meta{color:var(--t3);font-size:12.5px;margin-top:12px}
- .video{max-width:1120px;margin:34px auto 0;padding:0 24px} .frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 120px -30px rgba(80,60,200,.45),0 0 0 1px rgba(255,255,255,.03)}
- .frame video{display:block;width:100%;height:auto}
- section{max-width:1120px;margin:0 auto;padding:84px 24px 0}
- .eyebrow{color:var(--acc);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
- h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.8px;line-height:1.12;margin:10px 0 12px}
- .sub{color:var(--t2);max-width:640px;margin:0}
- .row{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:center;margin-top:30px} .row.rev{grid-template-columns:1.35fr 1fr} .row.rev .txt{order:2}
- .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000} .shot img{display:block;width:100%;height:auto}
- ul.pts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px} ul.pts li{display:flex;gap:10px;color:var(--t2)} ul.pts li b{color:var(--t1);font-weight:600}
- ul.pts li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:9px;background:var(--acc)}
- .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
- .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px} .card b{display:block;margin-bottom:4px} .card span{color:var(--t2);font-size:14px}
- .ic{width:30px;height:30px;border-radius:9px;background:var(--pill);display:grid;place-items:center;margin-bottom:12px;font-size:15px}
- .panelrow{display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center;margin-top:30px} .panelrow img{width:100%;border-radius:16px;border:1px solid var(--line)}
- .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px} .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
- .step .n{width:24px;height:24px;border-radius:50%;background:var(--t1);color:#0B0B0F;font-weight:700;font-size:12px;display:grid;place-items:center;margin-bottom:10px}
- code,.cmd{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .cmd{display:block;background:#0A0A0E;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px;color:#D8D8E0;overflow-x:auto;white-space:nowrap}
- .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
- .dlc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px} .dlc.me{border-color:#3a3170;box-shadow:0 0 0 1px #3a3170 inset}
- .dlc h3{margin:0;font-size:19px} .dlc p{margin:0;color:var(--t2);font-size:14px} .dlc .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
- .note{color:var(--t3);font-size:13px;margin-top:6px}
- details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px} summary{cursor:pointer;font-weight:600} details p{color:var(--t2);margin:8px 0 2px}
- footer{max-width:1120px;margin:90px auto 0;padding:26px 24px 40px;border-top:1px solid var(--line);display:flex;gap:16px;color:var(--t3);font-size:13px;flex-wrap:wrap} footer .sp{flex:1} footer a:hover{color:var(--t1)}
- @media (max-width:860px){ .row,.row.rev,.panelrow,.dl,.steps,.grid{grid-template-columns:1fr} .row.rev .txt{order:0} nav a.l{display:none} }
-</style></head>
-<body><div class="glow"></div>
-<nav>
- <a class="brand" href="#"><svg viewBox="0 0 32 32"><path d="M16 1 19 13 31 16 19 19 16 31 13 19 1 16 13 13Z" fill="#22D3EE"/></svg>Project Nebula</a>
- <span class="sp"></span>
- <a class="l" href="#live">Live</a><a class="l" href="#insights">Insights</a><a class="l" href="#start">Get started</a>
- <a class="l" href="https://github.com/surenjanath/project-nebula">GitHub</a>
- <a class="btn pri" href="#download" style="padding:8px 14px">Download</a>
-</nav>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Project Nebula","operatingSystem":"macOS, Windows","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"InsightFusion Tech","url":"https://insightfusiontech.com"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="img/icon.png" alt="">Project Nebula</a>
+  <nav><a href="#features">Features</a><a href="#start">Get started</a><a href="#faq">FAQ</a><a href="https://github.com/surenjanath/project-nebula">GitHub</a><a class="pill" href="#download">Download</a></nav>
+</div></header>
 
-<header>
- <span class="tag"><i></i> Free and open source · macOS &amp; Windows</span>
- <h1>Every project you've built,<br>as <em>one living nebula</em>.</h1>
- <p class="lead">Project Nebula maps all your code into a 3D nebula, then lights it up the moment you, Claude Code or any other agent touches a file. It lives in your menu bar and keeps everything on your computer.</p>
- <div class="cta"><a class="btn pri" id="dlmain" href="#download">Download for Mac</a><a class="btn" href="https://github.com/surenjanath/project-nebula">View on GitHub</a></div>
- <div class="meta" id="dlmeta">Version 1.5 · macOS 12+ (Apple Silicon &amp; Intel) · Windows 10/11</div>
-</header>
-<div class="video"><div class="frame"><video src="demo.mp4" poster="img/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
+<main>
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i></i>Free and open source · macOS and Windows</span>
+    <h1>All your code.<br><em>One living map.</em></h1>
+    <p class="lead">Project Nebula turns every project you've built into one 3D map, then lights it up as you, Claude Code or any other agent edits a file. It sits in your menu bar and keeps everything on your computer.</p>
+    <a class="btn" id="dlmain" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download</span></a>
+    <a class="btn alt" href="#watch">Watch the demo</a>
+    <ul class="checks"><li>Free</li><li>No account</li><li>Runs locally</li><li>MIT licensed</li></ul>
+  </div>
 
-<section>
- <div class="eyebrow">The map</div>
- <h2>Your whole body of work, in one view.</h2>
- <p class="sub">Each star is a real piece of code (a screen, class or function) and the threads between them are real calls and imports. Code areas become gas clouds; each project becomes a glowing mass.</p>
- <div class="row">
-  <div class="txt"><ul class="pts">
-   <li><span><b>Similar apps sit together.</b> Projects that share libraries drift close; switch to <i>By folder</i> to group them your way.</span></li>
-   <li><span><b>Search anything.</b> Jump to a function, screen or class across every project.</span></li>
-   <li><span><b>Trace a route</b> between two pieces of code, scrub a timeline of when code was written, or take the cinematic tour.</span></li>
-   <li><span><b>Works with any stack:</b> web, mobile, Rust, Python, Go, servers and scripts.</span></li>
-  </ul></div>
-  <div class="shot"><img src="img/folders.jpg" alt="Projects grouped by folder" loading="lazy"></div>
- </div>
-</section>
+  <div class="stage">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Project Nebula</span></div>
+      <video id="herovid" src="hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Project Nebula demo"></video></div>
+    <div class="float f2"><div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div><div><b>Claude Code · editing</b><span>src/main.rs, 14 files depend on it</span></div></div>
+    <div class="float f1"><div class="ic" style="background:var(--acc-soft);color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>147 saves today</b><span>You 9 · Claude 138 · 7.7h agent time</span></div></div>
+  </div>
+</div></section>
 
-<section id="live">
- <div class="eyebrow">Live</div>
- <h2>Watch your agents work, file by file.</h2>
- <p class="sub">Every save from any editor glows. Coding agents are spotted with the folder they're working in, and an alien spider crawls to each file being edited.</p>
- <div class="row rev">
-  <div class="txt"><ul class="pts">
-   <li><span><b>Agents:</b> Claude Code, Codex, Gemini CLI, Aider, OpenCode, Cursor Agent, Goose, Amp and more.</span></li>
-   <li><span><b>Builds and servers:</b> Gradle, cargo, npm, Vite, Next, pytest, Django, Docker, Go, Flutter. A web is spun over the project while they run.</span></li>
-   <li><span><b>Impact cards</b> show what depends on the file being changed, with a warning when it's one of the most connected pieces of code.</span></li>
-   <li><span><b>Replay any Claude session</b> at 10 to 60×, and get a summary of what Claude changed when it finishes.</span></li>
-  </ul></div>
-  <div class="shot"><img src="img/live.jpg" alt="An agent editing files, shown live" loading="lazy"></div>
- </div>
-</section>
+<div class="strip"><div class="wrap">
+  <div class="stat reveal"><b>Any stack</b><span>Web, mobile, Rust, Python, Go, scripts</span></div>
+  <div class="stat reveal"><b>10+ agents</b><span>Claude Code, Codex, Gemini CLI and more</span></div>
+  <div class="stat reveal"><b>macOS · Windows</b><span>Menu bar or system tray</span></div>
+  <div class="stat reveal"><b>0 bytes uploaded</b><span>Runs on 127.0.0.1 only</span></div>
+</div></div>
 
-<section>
- <div class="eyebrow">Menu bar</div>
- <h2>Your day at a glance.</h2>
- <div class="panelrow">
-  <img src="img/panel.jpg" alt="The menu bar panel" loading="lazy">
-  <div><p class="sub">Click the star in the menu bar (or press <b>⌥⌘N</b>, <b>Ctrl+Alt+N</b> on Windows) for today's saves split between you, Claude and other agents, focus time, what's running, what Claude just changed, a daily to-do list, site uptime and release countdowns.</p>
-   <ul class="pts">
-    <li><span><b>Daily recap</b> in the evening and a <b>weekly PDF report</b> on Monday mornings.</span></li>
-    <li><span><b>Quiet nudges:</b> one notification when a long Claude task finishes, when it seems to be going in circles, or when a site goes down.</span></li>
-   </ul></div>
- </div>
-</section>
+<section id="features"><div class="wrap">
+  <div class="feature">
+    <div class="copy reveal"><p class="kicker">The map</p><h2>Your whole body of work, in one view</h2><p class="sub">Each star is a real screen, class or function, and the threads between them are real calls and imports. Each project becomes its own glowing cluster.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Similar projects sit together.</b> Shared libraries pull them close, or group by folder.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Search everything</b> for a function, screen or class across every project.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Trace a route</b> between two pieces of code, or scrub back through when it was written.</span></li>
+      </ul></div>
+    <div class="shot reveal"><div class="win"><div class="bar"><i></i><i></i><i></i><span>By folder</span></div><img src="img/folders.jpg" alt="Projects grouped by folder in the nebula" loading="lazy"></div></div>
+  </div>
 
-<section id="insights">
- <div class="eyebrow">Insights</div>
- <h2>Who did the work, where and when.</h2>
- <p class="sub">A local history of every save and agent action becomes readable charts, with no account and no cloud.</p>
- <div class="row rev">
-  <div class="txt"><ul class="pts">
-   <li><span><b>Activity and rhythm:</b> saves per day, your weekly rhythm, a coding calendar and work sessions.</span></li>
-   <li><span><b>Claude usage</b> by project and by kind (reading, writing, running commands, research).</span></li>
-   <li><span><b>Project health:</b> a score from tests, tangle, giant files, staleness and README, plus a <i>Health</i> colour mode on the map.</span></li>
-  </ul></div>
-  <div class="shot"><img src="img/insights.jpg" alt="Insights overview" loading="lazy"></div>
- </div>
- <div class="grid">
-  <div class="card"><div class="ic">🩺</div><b>Health mode</b><span>Green, yellow and red show which projects need care.</span></div>
-  <div class="card"><div class="ic">🎬</div><b>Share a clip</b><span>Record a 20-second MP4 of your nebula. Demo mode swaps project names for neutral ones.</span></div>
-  <div class="card"><div class="ic">🔒</div><b>Private by design</b><span>Runs on 127.0.0.1. Nothing is uploaded, ever.</span></div>
- </div>
-</section>
+  <div class="feature flip">
+    <div class="copy reveal"><p class="kicker">Live</p><h2>Watch your agents work, file by file</h2><p class="sub">Every save from any editor glows. Coding agents are spotted along with the folder they're working in, and a small spider crawls to each file being edited.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Impact cards</b> show what depends on the file being changed, and warn when it's a central one.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Builds and servers</b> (Gradle, cargo, npm, Vite, pytest, Docker and others) show while they run.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Replay any Claude Code session</b> at 10 to 60× speed, with a summary of what changed.</span></li>
+      </ul>
+      <div class="agents"><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Aider</span><span>OpenCode</span><span>Cursor Agent</span><span>Goose</span><span>Amp</span></div></div>
+    <div class="shot warm reveal"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Live</span></div><img src="img/live.jpg" alt="Live agent activity in the nebula" loading="lazy"></div></div>
+  </div>
 
-<section id="start">
- <div class="eyebrow">Get started</div>
- <h2>Three steps, about two minutes.</h2>
- <div class="steps">
-  <div class="step"><div class="n">1</div><b>Install the tools</b><p class="sub" style="font-size:14px">Nebula reads code with Graphify, a free Python tool.</p>
-   <code class="cmd">curl -LsSf https://astral.sh/uv/install.sh | sh</code><code class="cmd">uv tool install graphifyy</code></div>
-  <div class="step"><div class="n">2</div><b>Download and open</b><p class="sub" style="font-size:14px">Drag it to Applications on Mac, or run the installer on Windows. A setup page opens.</p></div>
-  <div class="step"><div class="n">3</div><b>Pick your folders</b><p class="sub" style="font-size:14px">Add the folders that hold your projects, press Build, and your nebula opens. Add the optional Claude Code hook for replays and usage stats.</p></div>
- </div>
- <div class="row" style="margin-top:24px"><div class="txt"><p class="sub">On Windows, install uv with PowerShell:</p><code class="cmd">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></div>
-  <div class="shot"><img src="img/setup.jpg" alt="The setup page" loading="lazy"></div></div>
-</section>
+  <div class="feature">
+    <div class="copy reveal"><p class="kicker">Menu bar</p><h2>Your day at a glance</h2><p class="sub">Click the star in the menu bar, or press ⌥⌘N (Ctrl+Alt+N on Windows), to see today's saves for you and your agents, focus time, what's running and what just changed.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A daily list, site uptime checks and release countdowns</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>An evening recap and a weekly PDF report on Mondays</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One quiet notification when a long agent task finishes or seems stuck</li>
+      </ul></div>
+    <div class="shot panel-only reveal"><img src="img/panel.jpg" alt="The menu bar panel" loading="lazy"></div>
+  </div>
 
-<section id="download">
- <div class="eyebrow">Download</div>
- <h2>Free, open source, MIT licensed.</h2>
- <div class="dl">
-  <div class="dlc" id="mac"><h3>macOS</h3><p>macOS 12 or later · Apple Silicon and Intel in one app.</p>
-   <div class="btns"><a class="btn pri" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-mac.dmg">Download .dmg</a></div>
-   <div class="note">Not code-signed yet: the first time, right-click the app › Open (or System Settings › Privacy &amp; Security › Open Anyway).</div></div>
-  <div class="dlc" id="win"><h3>Windows</h3><p>Windows 10 or 11 · installs per user, no admin needed.</p>
-   <div class="btns"><a class="btn pri" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-setup.exe">Download installer</a><a class="btn" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-portable.zip">Portable .zip</a></div>
-   <div class="note">If SmartScreen says "Windows protected your PC", choose More info › Run anyway.</div></div>
- </div>
- <details><summary>Does my code leave my computer?</summary><p>No. Nebula runs a small server on 127.0.0.1 only. Graphify reads your code locally, and the history behind Insights is a set of files in <code>~/.graphify/galaxy</code>.</p></details>
- <details><summary>Do I need Claude Code?</summary><p>No. File saves, builds and agents are detected from any editor or tool. The optional Claude Code hook adds replays, task summaries and usage stats.</p></details>
- <details><summary>How do I build it from source?</summary><p>Install Rust, clone the repo and run <code>cargo build --release</code>. The web page is built into the app. See the README.</p></details>
-</section>
+  <div class="feature flip">
+    <div class="copy reveal"><p class="kicker">Insights</p><h2>Who did the work, where and when</h2><p class="sub">A local history of every save and agent action becomes clear charts, with no account and no cloud.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Activity and rhythm:</b> saves per day, your weekly pattern, a coding calendar and sessions.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Agent usage</b> by project and by kind of work.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Project health</b> from tests, tangle, large files, staleness and docs, shown in colour on the map.</span></li>
+      </ul></div>
+    <div class="shot reveal"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Insights</span></div><img src="img/insights-card.jpg" alt="Insights: activity, agent usage, builds, sites and project health" loading="lazy" style="aspect-ratio:auto"></div></div>
+  </div>
+</div></section>
 
-<footer><span>Project Nebula · made by <a href="https://insightfusiontech.com/project/project-nebula">InsightFusion Tech</a></span><span class="sp"></span>
- <a href="https://github.com/surenjanath/project-nebula">GitHub</a><a href="https://github.com/surenjanath/project-nebula/releases">Releases</a><a href="https://github.com/surenjanath/project-nebula/blob/main/LICENSE">MIT License</a></footer>
+<section id="watch" style="padding-top:20px"><div class="wrap">
+  <div class="center reveal"><p class="kicker">See it in action</p><h2>A one-minute tour</h2><p class="sub">Recorded on a real machine, with project names swapped for neutral ones.</p></div>
+  <div class="watch reveal"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Project Nebula</span></div><video src="demo.mp4" poster="img/poster.jpg" controls playsinline preload="none"></video></div></div>
+</div></section>
+
+<section id="start" style="padding-top:20px"><div class="wrap">
+  <div class="center reveal"><p class="kicker">Get started</p><h2>Set up in about two minutes</h2><p class="sub">Nebula reads your code with Graphify, a free open-source Python tool, then watches your folders.</p></div>
+  <div class="steps3">
+    <div class="step reveal"><div class="n">1</div><h3>Install the tools</h3><p>uv and Graphify, from a terminal.</p>
+      <div class="term"><span class="c"># macOS</span>
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install graphifyy
+<span class="c"># Windows (PowerShell)</span>
+irm https://astral.sh/uv/install.ps1 | iex
+uv tool install graphifyy</div></div>
+    <div class="step reveal"><div class="n">2</div><h3>Download and open</h3><p>Drag it to Applications, or run the Windows installer. A setup page opens.</p><div class="peek"><img src="img/setup.jpg" alt="The setup page" loading="lazy"></div></div>
+    <div class="step reveal"><div class="n">3</div><h3>Pick your folders</h3><p>Add the folders that hold your projects and press Build. Your map opens in a minute.</p><div class="peek"><img src="img/hero.jpg" alt="A finished nebula" loading="lazy"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="privacy reveal">
+    <div><p class="kicker">Private by design</p><h2>Your code stays on your computer</h2><p class="sub">Nebula serves its pages from 127.0.0.1 and reads your code locally. There's no account, no analytics and nothing on a server to leak.</p></div>
+    <div class="badges">
+      <div class="badge"><b>No account</b><span>Open it and pick your folders</span></div>
+      <div class="badge"><b>Local only</b><span>Nothing is uploaded, ever</span></div>
+      <div class="badge"><b>Open source</b><span>Read every line on GitHub</span></div>
+      <div class="badge"><b>Demo mode</b><span>Hide project names for screenshots</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="center reveal"><p class="kicker">Download</p><h2>Free for macOS and Windows</h2><p class="sub">Version 1.5 · MIT licensed</p></div>
+  <div class="dl">
+    <div class="card reveal" id="mac"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.2zM13.9 5.2c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>macOS</h3><p>macOS 12 or later · Apple Silicon and Intel in one app</p>
+      <a class="btn" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-mac.dmg">Download for Mac</a>
+      <p class="note">Not code-signed yet. The first time, right-click the app and choose Open, or allow it in System Settings › Privacy &amp; Security.</p></div>
+    <div class="card reveal" id="win"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>Windows</h3><p>Windows 10 or 11 · installs for your user, no admin needed</p>
+      <a class="btn" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-setup.exe">Download installer</a><a class="btn alt" href="https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-portable.zip">Portable .zip</a>
+      <p class="note">If SmartScreen says "Windows protected your PC", choose More info › Run anyway.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="center reveal"><p class="kicker">Questions</p><h2>Good to know</h2></div>
+  <div class="faq">
+    <details><summary>Is it free?</summary><p>Yes. Project Nebula is free and open source under the MIT licence, with no account, ads or subscription.</p></details>
+    <details><summary>Does my code leave my computer?</summary><p>No. Nebula runs a small server on 127.0.0.1 only, Graphify reads your code locally, and the history behind Insights is a set of files in <code>~/.graphify/galaxy</code>.</p></details>
+    <details><summary>Do I need Claude Code?</summary><p>No. Saves, builds and agents are detected from any editor or tool. The optional Claude Code hook adds session replays, task summaries and usage stats.</p></details>
+    <details><summary>Why does my computer warn me when I open it?</summary><p>The app isn't code-signed yet, so macOS and Windows ask you to confirm the first time. The steps are under each download button, and the full source is on GitHub if you'd rather build it yourself.</p></details>
+    <details><summary>Is there a Linux version?</summary><p>Not yet. It's built in Rust and most of it is cross-platform, so Linux is possible. Open an issue on GitHub if you'd use it.</p></details>
+    <details><summary>Can I build it from source?</summary><p>Yes. Install Rust, clone the repository and run <code>cargo build --release</code>. The README has the details.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:30px"><div class="wrap">
+  <div class="cta reveal">
+    <div><h2>See everything you've built</h2><p>Free for macOS and Windows. Ideas and bug reports are welcome on GitHub.</p></div>
+    <div><a class="btn" href="#download">Download</a><a class="btn alt" href="https://github.com/surenjanath/project-nebula">View on GitHub</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="img/icon.png" alt="">Project Nebula</a>
+  <span>Made by Surenjanath Singh of <a href="https://insightfusiontech.com/">InsightFusion Tech</a> in Trinidad &amp; Tobago</span>
+  <nav><a href="https://github.com/surenjanath/project-nebula">GitHub</a><a href="https://github.com/surenjanath/project-nebula/releases">Releases</a><a href="https://github.com/surenjanath/project-nebula/blob/main/LICENSE">MIT License</a><a href="mailto:contact@insightfusiontech.com">Contact</a></nav>
+</div></footer>
+
 <script>
- const win=/Windows/i.test(navigator.userAgent), b=document.getElementById('dlmain');
- if(win){ b.textContent='Download for Windows'; b.href='https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-setup.exe'; document.getElementById('win').classList.add('me'); }
- else { b.href='https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-mac.dmg'; document.getElementById('mac').classList.add('me'); }
+// Point the main button at the right download for this computer, and highlight that card.
+const win = /Windows/i.test(navigator.userAgent), mac = /Mac/i.test(navigator.userAgent);
+const b = document.getElementById('dlmain');
+if (win) { b.querySelector('span').textContent = 'Download for Windows'; b.href = 'https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-windows-setup.exe'; document.getElementById('win').classList.add('me'); }
+else if (mac) { b.querySelector('span').textContent = 'Download for Mac'; b.href = 'https://github.com/surenjanath/project-nebula/releases/latest/download/Project-Nebula-mac.dmg'; document.getElementById('mac').classList.add('me'); }
+
+// The hero video only plays while it's on screen.
+const hv = document.getElementById('herovid');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) hv.removeAttribute('autoplay'), hv.pause();
+else new IntersectionObserver(e => e[0].isIntersecting ? hv.play().catch(()=>{}) : hv.pause()).observe(hv);
+
+// Sections fade in as they scroll into view; the header gets a line once the page moves.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
+const head = document.querySelector('header.site');
+addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8), {passive:true});
 </script>
-</body></html>
+</body>
+</html>
