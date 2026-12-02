@@ -141,6 +141,13 @@ pub fn api(url: &str, body: &str) -> Value {
         }
         "/api/setup/build" => { start_build(true); json!({"started": true}) }
         "/api/setup/hook" => match install_hook() { Ok(()) => json!({"ok": true}), Err(e) => json!({"ok": false, "error": e}) },
+        "/api/setup/show-about" => { let ok = super::PROXY.get().map(|p| p.lock().unwrap().send_event(super::Ui::About).is_ok()).unwrap_or(false); json!({"ok": ok}) }
+        "/api/setup/about" => {
+            let n = super::manifest_roots().len();
+            let stars = fs::read(galaxy().join("data.js")).ok().map(|b| b.len()).unwrap_or(0);
+            json!({"version": env!("CARGO_PKG_VERSION"), "os": std::env::consts::OS, "arch": std::env::consts::ARCH, "projects": n, "hasNebula": stars > 0,
+                "data": super::galaxy().to_string_lossy(), "since": prefs()["first_run"].clone()})
+        }
         "/api/setup/status" => BUILD.lock().unwrap().clone().unwrap_or(json!({"running": false})),
         _ => {
             let f = folders();

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Project Nebula</title>
+<style>
+ :root{--bg:#0B0B0F;--card:#15151B;--line:#26262E;--t1:#F5F5F7;--t2:#B4B4C0;--t3:#7B7B88;--acc:#22D3EE;--ok:#34D399;--hover:#1E1E26}
+ @media (prefers-color-scheme: light){:root{--bg:#F6F6F8;--card:#FFFFFF;--line:#E3E3EA;--t1:#16161C;--t2:#4A4A55;--t3:#86868F;--acc:#0891B2;--ok:#059669;--hover:#EFEFF3}}
+ *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--t1);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none;cursor:default}
+ body{display:flex;flex-direction:column;align-items:center;padding:26px 22px 18px;text-align:center;overflow:hidden;
+  background:radial-gradient(420px 260px at 50% -40px,rgba(145,113,248,.28),transparent 70%),var(--bg)}
+ .icon{width:96px;height:96px;border-radius:22px;filter:drop-shadow(0 10px 28px rgba(110,80,240,.45));animation:f 6s ease-in-out infinite}
+ @keyframes f{50%{transform:translateY(-3px)}}
+ h1{font-size:21px;margin:14px 0 2px;letter-spacing:-.3px} .ver{color:var(--t3);font-size:12px}
+ .tag{color:var(--t2);margin:12px 0 14px;max-width:320px}
+ .upd{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--t2);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px}
+ .upd i{width:7px;height:7px;border-radius:50%;background:var(--t3)} .upd.ok i{background:var(--ok)} .upd.new{color:var(--t1);border-color:var(--acc);cursor:pointer} .upd.new i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+ .card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:16px;text-align:left;overflow:hidden}
+ .row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--line)} .row:first-child{border-top:0}
+ .row span{color:var(--t2)} .row b{font-weight:500}
+ a.row{color:var(--t1);text-decoration:none;cursor:pointer} a.row:hover{background:var(--hover)} a.row em{font-style:normal;color:var(--t3)}
+ .cred{color:var(--t3);font-size:11.5px;margin-top:14px;line-height:1.6}
+ .cred a{color:var(--t2);text-decoration:none;cursor:pointer} .cred a:hover{color:var(--acc)}
+ .sp{flex:1}
+</style></head><body>
+ <img class="icon" src="img/icon.png" alt="">
+ <h1>Project Nebula</h1>
+ <div class="ver" id="ver">Version …</div>
+ <div class="tag">Every project you've built, as one living 3D nebula that lights up while you and your AI agents work.</div>
+ <div class="upd" id="upd"><i></i><span>Checking for updates…</span></div>
+ <div class="card">
+  <div class="row"><span>Projects mapped</span><b id="np">–</b></div>
+  <div class="row"><span>Open the panel</span><b id="kb">⌥⌘N</b></div>
+  <div class="row"><span>Your data</span><b>Stays on this computer</b></div>
+ </div>
+ <div class="card">
+  <a class="row" data-url="https://surenjanath.github.io/project-nebula/">Website <em>›</em></a>
+  <a class="row" data-url="https://github.com/surenjanath/project-nebula">Source code on GitHub <em>›</em></a>
+  <a class="row" data-url="https://github.com/surenjanath/project-nebula/releases">Release notes <em>›</em></a>
+  <a class="row" data-url="https://github.com/surenjanath/project-nebula/issues/new">Report a problem or suggest an idea <em>›</em></a>
+ </div>
+ <div class="sp"></div>
+ <div class="cred">Made by <a data-url="https://github.com/surenjanath">Surenjanath Systems</a> · <a data-url="https://github.com/surenjanath/project-nebula/blob/main/LICENSE">MIT License</a> · © 2026<br>
+  Built with <a data-url="https://pypi.org/project/graphifyy/">Graphify</a>, <a data-url="https://threejs.org">three.js</a>, <a data-url="https://github.com/tauri-apps/wry">wry</a> and <a data-url="https://github.com/tauri-apps/tao">tao</a></div>
+<script>
+const $=id=>document.getElementById(id);
+const go=u=>{ if(window.ipc) window.ipc.postMessage('url:'+u); else window.open(u,'_blank'); };
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-url]'); if(a){ e.preventDefault(); go(a.dataset.url); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&window.ipc) window.ipc.postMessage('about-close'); });
+const newer=(a,b)=>{ const x=a.split('.').map(Number), y=b.split('.').map(Number); for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+async function load(){
+  let A={}; try{ A=await fetch('/api/setup/about').then(r=>r.json()); }catch(_){}
+  const os={macos:'macOS',windows:'Windows',linux:'Linux'}[A.os]||A.os||'';
+  $('ver').textContent=`Version ${A.version||'?'}${os?' · '+os:''}${A.arch?' ('+A.arch+')':''}`;
+  $('np').textContent=A.projects??'–'; $('kb').textContent=A.os==='macos'?'⌥⌘N':'Ctrl+Alt+N';
+  const u=$('upd'); u.className='upd';
+  try{
+    const r=await fetch('https://api.github.com/repos/surenjanath/project-nebula/releases/latest',{cache:'no-store'});
+    if(r.status===404){ u.className='upd ok'; u.innerHTML='<i></i><span>You have the latest version</span>'; return; }
+    if(!r.ok) throw 0; const L=await r.json(), v=(L.tag_name||'').replace(/^v/,'');
+    if(v&&A.version&&newer(v,A.version)){ u.className='upd new'; u.innerHTML=`<i></i><span>Version ${v} is available · Download</span>`; u.onclick=()=>go(L.html_url); }
+    else { u.className='upd ok'; u.innerHTML='<i></i><span>You have the latest version</span>'; u.onclick=null; }
+  }catch(_){ u.innerHTML='<i></i><span>Could not check for updates</span>'; }
+}
+window.aboutShow=load; load();
+</script></body></html>

@@ -309,12 +309,13 @@ fn main() {
     // Right-click menu (left click opens the panel, like Slane)
     let menu = Menu::new();
     let open = MenuItem::new("Open Project Nebula", true, None);
+    let about_i = MenuItem::new("About Project Nebula", true, None);
     let relayout = MenuItem::new("Rebuild Nebula Layout (~15 s)", true, None);
     let rescan = MenuItem::new("Re-scan All Projects (slow)", true, None);
     let folders = MenuItem::new("Choose Project Folders…", true, None);
     let login = CheckMenuItem::new("Start at Login", true, platform::login_enabled(), None);
     let quit = MenuItem::new("Quit Project Nebula", true, None);
-    let _ = menu.append_items(&[&open, &PredefinedMenuItem::separator(), &relayout, &rescan, &folders, &login, &PredefinedMenuItem::separator(), &quit]);
+    let _ = menu.append_items(&[&open, &about_i, &PredefinedMenuItem::separator(), &relayout, &rescan, &folders, &login, &PredefinedMenuItem::separator(), &quit]);
 
     // The panel: a small borderless window with the panel page, shown under the tray icon
     let (pw, ph) = (340.0, 600.0);
@@ -349,7 +350,11 @@ fn main() {
     let mut risky = Risky::new();
     let mut stuck = extras::Stuck::new(); let roots_t = extras::roots_tags();
 
-    event_loop.run(move |event, _, flow| {
+    // About window: created the first time it is asked for, hidden (not destroyed) when closed
+    let mut about: Option<(tao::window::Window, wry::WebView)> = None;
+    let about_proxy = proxy.clone();
+    let panel_id = panel.id();
+    event_loop.run(move |event, target, flow| {
         *flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(if hot { 120 } else { 1000 }));
         let _ = &hk_mgr;
         let toggle = |show: Option<bool>, anchor: &Option<PhysicalPosition<f64>>, shown_at: &mut Instant| {
@@ -375,13 +380,34 @@ fn main() {
                     .with_icon(star_icon(false, 0.0)).build().ok();
                 if started.elapsed() < Duration::from_secs(5) && (!platform::started_at_login() || !galaxy().join("data.js").exists()) { open_url(port); }
             }
-            Event::WindowEvent { event: WindowEvent::Focused(false), .. } => {
+            Event::UserEvent(Ui::About) => {
+                if about.is_none() {
+                    let w = WindowBuilder::new().with_title("About Project Nebula").with_inner_size(LogicalSize::new(400.0, 640.0)).with_resizable(false)
+                        .with_minimizable(false).with_maximizable(false).with_visible(false).build(target).expect("about window");
+                    let ap = about_proxy.clone();
+                    let v = WebViewBuilder::new().with_url(format!("http://127.0.0.1:{port}/about.html"))
+                        .with_ipc_handler(move |r| { let _ = ap.send_event(Ui::Ipc(r.body().to_string())); }).build(&w).expect("about webview");
+                    if let Some(m) = w.current_monitor().or_else(|| w.primary_monitor()) {
+                        let (sz, ws) = (m.size(), w.outer_size());
+                        w.set_outer_position(PhysicalPosition::new(m.position().x as f64 + (sz.width as f64 - ws.width as f64) / 2.0, m.position().y as f64 + (sz.height as f64 - ws.height as f64) / 3.0));
+                    }
+                    about = Some((w, v));
+                } else if let Some((_, v)) = &about { let _ = v.evaluate_script("window.aboutShow&&aboutShow()"); }
+                if let Some((w, _)) = &about { w.set_visible(true); w.set_focus(); }
+            }
+            Event::WindowEvent { window_id, event: WindowEvent::CloseRequested, .. } if about.as_ref().is_some_and(|(w, _)| w.id() == *window_id) => {
+                if let Some((w, _)) = &about { w.set_visible(false); }
+            }
+            Event::WindowEvent { window_id, event: WindowEvent::Focused(false), .. } if *window_id == panel_id => {
                 if shown_at.elapsed() > Duration::from_millis(300) { toggle(Some(false), &anchor, &mut shown_at) }
             }
             Event::UserEvent(Ui::Ipc(m)) => match m.as_str() {
                 "open" => { toggle(Some(false), &anchor, &mut shown_at); open_url(port) }
                 "insights" => { toggle(Some(false), &anchor, &mut shown_at); open_page(port, &format!("index.html?v={}#insights", now() as u64)); }
                 "hide" => toggle(Some(false), &anchor, &mut shown_at),
+                "about" => { toggle(Some(false), &anchor, &mut shown_at); let _ = proxy.send_event(Ui::About); }
+                "about-close" => { if let Some((w, _)) = &about { w.set_visible(false); } }
+                m if m.starts_with("url:https://") => platform::open(&m[4..]),
                 "quit" => *flow = ControlFlow::Exit,
                 "report" => { toggle(Some(false), &anchor, &mut shown_at); thread::spawn(move || { if !weekly_pdf(port, true) { notify("Weekly report", "Could not make the PDF: is Google Chrome installed?") } }); }
                 "recap" => { toggle(Some(false), &anchor, &mut shown_at); open_page(port, "report.html?days=1"); }
@@ -419,6 +445,7 @@ fn main() {
         }
         while let Ok(e) = MenuEvent::receiver().try_recv() {
             if e.id == open.id() { open_url(port) }
+            else if e.id == about_i.id() { let _ = proxy.send_event(Ui::About); }
             else if e.id == quit.id() { *flow = ControlFlow::Exit }
             else if e.id == login.id() { platform::set_login(login.is_checked()) }
             else if e.id == folders.id() { open_page(port, "setup.html") }
@@ -462,7 +489,7 @@ fn main() {
 }
 
 #[derive(Debug, Clone)]
-pub enum Ui { Ipc(String), Rebuild(bool), Pick(std::sync::mpsc::Sender<String>) }
+pub enum Ui { Ipc(String), Rebuild(bool), Pick(std::sync::mpsc::Sender<String>), About }
 
 /// Warns (once per file per 2 h) when Claude or another agent edits a file holding some of the most connected code.
 struct Risky { hot: serde_json::Value, loaded: Option<SystemTime>, last_t: f64, warned: HashMap<String, Instant> }
